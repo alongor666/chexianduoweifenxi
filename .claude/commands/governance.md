@@ -1,92 +1,31 @@
 ---
-description: 运行项目治理检查，验证护栏规则遵守情况
+description: 运行项目治理校验脚本并核对脚本未覆盖的护栏项
 ---
 
 # 治理检查命令 (/governance)
 
-运行项目治理检查脚本，确保遵守 CLAUDE.md 中定义的护栏规则。
+运行仓库治理校验脚本，并补充核对脚本未自动覆盖的 git 变更护栏。
 
-## 用法
-
-```
-/governance [选项]
-```
-
-## 参数
-
-- `--fix` - 自动修复可修复的问题
-- `--verbose` - 显示详细检查过程
-- `--report` - 生成检查报告文件
-
-## 快速启动
-
-```
-/governance           # 运行标准检查
-/governance --fix     # 检查并自动修复
-/governance --verbose # 详细输出
-```
-
-## 检查项目
-
-### 1. 护栏规则检查
-
-- [ ] 核心业务文档未被非法修改
-  - `开发文档/03_technical_design/core_calculations.md`
-  - `开发文档/03_technical_design/data_architecture.md`
-- [ ] 仅追加操作有证据支持
-
-### 2. 索引一致性检查
-
-- [ ] `DOC_INDEX.md` 与实际文档同步
-- [ ] `CODE_INDEX.md` 与实际代码同步
-- [ ] `PROGRESS_INDEX.md` 有最新记录
-- [ ] 各 `INDEX.md` 与父目录文件列表一致
-
-### 3. 状态机检查
-
-- [ ] BACKLOG 中的状态仅使用允许值:
-  - PROPOSED / TRIAGED / IN_PROGRESS / BLOCKED / DONE / DEPRECATED
-- [ ] DONE 状态有完整验收证据
-
-### 4. 核心目录变更检查
-
-- [ ] 核心目录变更已在 BACKLOG 登记:
-  - `src/domain/`
-  - `src/application/`
-  - `src/app/`
-- [ ] 对应的 INDEX.md 已更新
-
-## 输出示例
-
-```
-治理检查结果
-============
-
-护栏规则:    ✓ 通过
-索引一致性:  ✓ 通过
-状态机:      ✓ 通过
-核心目录:    ⚠ 1 个警告
-
-警告:
-- src/domain/rules/kpi-calculator.ts 有变更
-  建议: 确认已在 BACKLOG 登记
-
-总体结果: 通过 (1 警告)
-```
-
-## 执行的脚本
+## 实际执行命令
 
 ```bash
 node scripts/check-governance.mjs
 ```
 
-## CI 集成
+> 说明：`scripts/check-governance.mjs` 当前不接受 `--fix`、`--verbose` 或 `--report` 等参数；运行结果以终端实际退出码和输出为准。
 
-此检查在 PR/Push 时自动执行。本地运行可提前发现问题。
+## 自动校验覆盖范围（由脚本执行）
+1. 必备治理文件存在：`CLAUDE.md`、`AGENTS.md`、`BACKLOG.md`、`PROGRESS.md`
+2. 导航索引存在：`开发文档/00_index/DOC_INDEX.md`、`CODE_INDEX.md`、`PROGRESS_INDEX.md`
+3. 核心目录（`src/domain`、`src/application`、`src/app`、`开发文档/03_technical_design`、`开发文档/01_features`、`开发文档/00_standards`）具备 `INDEX.md` 或已在索引登记
+4. `BACKLOG.md` 中状态为 `DONE` 的记录具备关联文档、关联代码（或 `N/A`）与验收/证据
+5. Agent 指令一致性检查（如脚本已集成 `scripts/check-agent-instructions.mjs`）
 
-## 参考
+## 需结合 git diff 人工/命令复核的项（脚本不检查 diff 语义）
+- `git diff -- 开发文档/03_technical_design/core_calculations.md 开发文档/03_technical_design/data_architecture.md`：确认未擅自改写既有业务口径
+- 若修改了 `src/domain/`、`src/application/` 或 `src/app/`：确认已在 `BACKLOG.md` 登记，新增入口已同步到对应 `INDEX.md`
+- 若修改了 `开发文档/**`：按需运行 `pnpm docs:index` 校验 `开发文档/KNOWLEDGE_INDEX.md` 同步状态
 
-- 护栏定义: `CLAUDE.md`
-- 治理脚本: `scripts/check-governance.mjs`
-- 文档索引: `开发文档/00_index/DOC_INDEX.md`
-- 代码索引: `开发文档/00_index/CODE_INDEX.md`
+## CI 集成与参考
+- CI 工作流：`.github/workflows/governance-check.yml`（PR/Push 自动执行 `node scripts/check-governance.mjs`）
+- 治理入口：`AGENTS.md`、`CLAUDE.md`、`scripts/check-governance.mjs`

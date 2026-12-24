@@ -1,66 +1,41 @@
 ---
-description: 运行全面的项目验证检查
+description: 按实际改动范围运行本仓适用验证命令并如实报告结果
 ---
 
 # 验证命令 (/verify)
 
-对当前代码库状态进行全面验证。
+按本次改动实际影响面执行对应的仓库检查，只依据真实终端输出报告结论。
 
-## 检查步骤
+## 本仓实际验证命令
 
-按以下顺序执行验证:
+1. **治理与指令一致性（每次改动必跑）**
+   ```bash
+   node scripts/check-governance.mjs
+   ```
+2. **代码静态与构建检查（触及 `src/` 或构建配置时运行）**
+   ```bash
+   pnpm lint && pnpm tsc --noEmit && pnpm build
+   ```
+   （等价于 `pnpm validate`）
+3. **单元测试（触及逻辑、脚本或测试时运行）**
+   ```bash
+   pnpm test
+   # 纯指令/治理改动时可运行零依赖隔离测试：
+   node scripts/test-agent-instructions.mjs
+   ```
+4. **文档与 README 同步（按改动范围按需运行）**
+   - 改动 `开发文档/**`：`python3 scripts/generate_docs_index.py 开发文档` 后核对 `git diff -- 开发文档/KNOWLEDGE_INDEX.md`
+   - 改动 `README.md` / `package.json` / `scripts/sync_readme.js`：`node scripts/sync_readme.js --check`
+5. **工作区状态复核**
+   ```bash
+   git status -sb
+   ```
 
-### 1. 治理检查
-```bash
-node scripts/check-governance.mjs
-```
-- 检查文档一致性
-- 验证索引完整性
-- 确认护栏规则遵守
+## 参数约定
+- `/verify quick`：仅运行治理检查与 `git status -sb`
+- `/verify full`（默认）：按本次实际改动范围运行上述适用检查
+- `/verify pre-commit` / `/verify pre-pr`：提交或开 PR 前的适用全量校验
 
-### 2. 构建检查 (如适用)
-- 运行项目构建命令
-- 如失败则报告错误并停止
-
-### 3. 类型检查 (如适用)
-- 运行 TypeScript/类型检查器
-- 报告所有错误及文件:行号
-
-### 4. 代码质量
-- 检查代码规范
-- 报告警告和错误
-
-### 5. Git 状态
-- 显示未提交的更改
-- 显示自上次提交后修改的文件
-
-## 输出格式
-
-```
-验证结果: [通过/失败]
-
-治理检查: [OK/失败]
-构建:     [OK/失败/跳过]
-类型:     [OK/X 错误/跳过]
-代码规范: [OK/X 问题/跳过]
-
-准备提交 PR: [是/否]
-```
-
-如有关键问题，列出问题及修复建议。
-
-## 参数
-
-$ARGUMENTS 可以是:
-- `quick` - 仅治理检查
-- `full` - 全部检查 (默认)
-- `pre-commit` - 提交前检查
-- `pre-pr` - PR 前完整检查
-
-## 项目特定检查
-
-此项目额外检查:
-- [ ] 核心业务文档未被非法修改
-- [ ] INDEX.md 与实际文件同步
-- [ ] BACKLOG 状态机正确
-- [ ] PROGRESS 有最新记录
+## 报告底线
+- 必须列出实际执行的命令、退出状态与关键结果。
+- 明确区分 **已通过 / 失败 / 未执行（及原因，如当前工作树未安装 `node_modules`）**；禁止将未执行记为通过，或在失败后声称就绪。

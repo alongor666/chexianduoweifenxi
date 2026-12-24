@@ -8,7 +8,7 @@
 - **实践**:
   - 优先修改现有代码，而非新建文件
   - 代码变更后立即更新文档
-  - 使用 `node analyze-codebase.js` 验证实现状态
+  - 使用 `node scripts/analyze-codebase.js` 验证实现状态
 
 ### 2. 小步快跑，持续验证
 
@@ -220,7 +220,7 @@ const useMyHook = () => {
 1. 创建功能分支
 2. 开发并测试
 3. 运行完整测试：`pnpm test && pnpm test:e2e`
-4. 代码分析：`node analyze-codebase.js`
+4. 代码分析：`node scripts/analyze-codebase.js`
 5. 更新文档
 6. 提交 PR
 
@@ -261,7 +261,7 @@ top -pid <PID>
 
 ### 项目文档
 
-- 协作约定: `开发文档/00_conventions.md`
+- 协作约定: `开发文档/00_standards/conventions.md`
 - 功能清单: `开发文档/01_features/`
 - 技术决策: `开发文档/02_decisions/`
 - 技术栈: `开发文档/03_technical_design/tech_stack.md`

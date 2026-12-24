@@ -1,0 +1,25 @@
+---
+description: 车险多维分析平台统一治理与开发边界规则（对齐 AGENTS.md 与 CLAUDE.md）
+alwaysApply: true
+---
+
+# Cursor 项目规则
+
+本规则与 [AGENTS.md](../../AGENTS.md) 及 [CLAUDE.md](../../CLAUDE.md) 保持一致，避免与仓库现行治理契约漂移。
+
+## 权威入口
+- 治理总入口：`AGENTS.md`、`CLAUDE.md`
+- 文档与代码索引：`开发文档/00_index/DOC_INDEX.md`、`开发文档/00_index/CODE_INDEX.md`、`开发文档/00_index/PROGRESS_INDEX.md`
+- 台账与进展：`BACKLOG.md`、`PROGRESS.md`
+- 按需规范与实现：
+  - 代码修复与验证准则：`开发文档/00_standards/conventions.md`
+  - 分层架构规范：`开发文档/04_refactoring/ARCHITECTURE_RULES.md`
+  - KPI 纯函数与数据校验：`src/domain/rules/kpi-calculator-enhanced.ts`、`src/lib/validations/insurance-schema.ts`
+- 若引用入口缺失或与代码不符，直接以实际代码核实并报告缺口。
+
+## 核心红线与边界
+- **业务口径与数据安全**：`开发文档/03_technical_design/core_calculations.md` 与 `开发文档/03_technical_design/data_architecture.md` 仅可在明确授权且附证据时追加；禁止读取、输出或提交 `.env`、凭据及原始业务明细数据。
+- **分层方向**：保持 `infrastructure / app -> application -> domain`；Domain 层不依赖 React/UI/外部 API，KPI 数学计算集中在 `src/domain/rules/kpi-calculator-enhanced.ts`；修复 lint 时禁止给仍在使用的变量加 `_` 前缀。
+- **判断与授权**：纯讨论或只读查询不改文件与台账；未决口径、合并/直推/强推 `main`、生产发布须先获明确授权；暂停或状态查询不等于新授权。
+- **治理与真实验证**：触达核心目录（`src/domain`、`src/application`、`src/app`）前先登记 `BACKLOG.md` 并同步 `INDEX.md`；提交前运行 `node scripts/check-governance.mjs`，修改 `src/` 时按适用范围运行 `pnpm lint && pnpm tsc --noEmit && pnpm build` 与 `pnpm test`，如实回报通过、失败与未执行项。
+- **语言**：沟通、文档与代码注释统一使用中文。
