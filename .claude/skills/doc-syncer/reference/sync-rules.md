@@ -2,7 +2,7 @@
 
 > **作用**: 定义代码变更到文档更新的自动映射规则
 
-**最后更新**: 2025-12-06
+**最后更新**: 2026-12-24
 
 ---
 
@@ -35,11 +35,10 @@
 
 ### 业务逻辑层变更
 
-| 代码路径                               | 变更类型 | 影响文档               | 优先级 | 更新内容           |
-| -------------------------------------- | -------- | ---------------------- | ------ | ------------------ |
-| `src/domain/rules/kpi-calculator.ts`   | KPI计算  | `core_calculations.md` | **P0** | 计算公式、函数签名 |
-| `src/lib/calculations/kpi-formulas.ts` | 公式文档 | `core_calculations.md` | **P0** | 公式说明、示例     |
-| `src/lib/calculations/kpi-engine.ts`   | 计算引擎 | `core_calculations.md` | **P1** | 实现细节           |
+| 代码路径                                   | 变更类型 | 影响文档               | 优先级 | 更新内容                 |
+| ------------------------------------------ | -------- | ---------------------- | ------ | ------------------------ |
+| `src/domain/rules/kpi-calculator-enhanced.ts` | KPI计算  | `core_calculations.md` | **P0** | 核对口径一致性（仅授权追加） |
+| `src/application/use-cases/calculate-kpi.ts`  | 计算用例 | `core_calculations.md` | **P1** | 用例编排与实现说明       |
 
 **触发条件**:
 
@@ -130,8 +129,8 @@ dependency_analysis:
   - if_imports: 'src/types/insurance.ts'
     then_check: ['data_architecture.md']
 
-  - if_exports_changed: 'src/domain/rules/kpi-calculator.ts'
-    then_update: ['core_calculations.md', 'F002/README.md']
+  - if_exports_changed: 'src/domain/rules/kpi-calculator-enhanced.ts'
+    then_check: ['core_calculations.md', 'F002/README.md']
 ```
 
 ---
@@ -190,36 +189,32 @@ dependency_analysis:
 
 ## 📝 更新模式
 
-### 模式1: 自动同步模式
+### 模式1: 显式授权自动同步（仅限非受保护文档）
 
-**适用场景**: 明确的1对1映射关系
+**适用场景**: 明确的一对一低风险文档更新（**绝不适用于受保护的核心业务口径文档**）
 
 ```yaml
 auto_sync:
-  - trigger: 'src/types/insurance.ts 字段增删'
-    action: '自动更新 data_architecture.md 字段表格'
-    approval: false # 无需用户确认
-
   - trigger: 'package.json 依赖变更'
-    action: '自动更新 tech_stack.md 依赖列表'
-    approval: false
+    action: '更新 tech_stack.md 依赖列表'
+    approval: false # 仅限低风险技术说明文档
 ```
 
 ---
 
-### 模式2: 半自动模式（推荐）
+### 模式2: 受保护核心文档强制确认（严守 CLAUDE.md / AGENTS.md 护栏）
 
-**适用场景**: 大部分文档更新
+**适用场景**: 任何可能影响 `data_architecture.md` 或 `core_calculations.md` 的变更
 
 ```yaml
-semi_auto:
-  - trigger: 'KPI计算函数变更'
-    action: '生成更新计划 → 用户确认 → 执行更新'
-    approval: true # 需要用户确认
+protected_docs:
+  - trigger: 'src/types/insurance.ts 或 src/lib/validations/insurance-schema.ts 字段变更'
+    action: '先说明差异与证据，经用户明确授权后仅以追加方式更新 data_architecture.md'
+    approval: required # 禁止未经授权自动改写
 
-  - trigger: '组件Props变更'
-    action: '提示更新建议 → 用户选择'
-    approval: true
+  - trigger: 'src/domain/rules/kpi-calculator-enhanced.ts 公式变更'
+    action: '先说明差异与证据，经用户明确授权后仅以追加方式更新 core_calculations.md'
+    approval: required # 禁止未经授权自动改写
 ```
 
 ---

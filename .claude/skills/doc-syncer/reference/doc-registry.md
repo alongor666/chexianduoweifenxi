@@ -31,8 +31,8 @@
 | ------- | ---------------------------------- | ------------ | ------- | -------------- | -------- |
 | DOC-000 | CLAUDE.md                          | 项目协作约定 | ✅ 活跃 | 被所有文档引用 | 按需更新 |
 | DOC-001 | 开发文档/README.md                 | 文档总览     | ✅ 活跃 | 链接所有子文档 | 每周检查 |
-| DOC-002 | 开发文档/00_conventions.md         | 文档约定     | ✅ 活跃 | -              | 按需更新 |
-| DOC-003 | 开发文档/文档代码一致性分析报告.md | 一致性分析   | ✅ 活跃 | 所有技术文档   | 每月更新 |
+| DOC-002 | 开发文档/00_standards/conventions.md | 文档与协作约定 | ✅ 活跃 | -              | 按需更新 |
+| DOC-003 | 开发文档/reports/文档代码一致性分析报告.md | 一致性分析   | ✅ 活跃 | 所有技术文档   | 按需更新 |
 
 ---
 
@@ -83,7 +83,7 @@
 | ID       | 文档路径                    | 设计主题   | 状态        | 代码依赖                           | 更新频率       |
 | -------- | --------------------------- | ---------- | ----------- | ---------------------------------- | -------------- |
 | TECH-001 | data_architecture.md        | 数据架构   | ✅ 现行标准 | src/types/insurance.ts             | 数据结构变更时 |
-| TECH-002 | core_calculations.md        | 核心计算   | ✅ 现行标准 | src/domain/rules/kpi-calculator.ts | KPI逻辑变更时  |
+| TECH-002 | core_calculations.md        | 核心计算   | ✅ 现行标准 | src/domain/rules/kpi-calculator-enhanced.ts | 仅授权追加 |
 | TECH-003 | tech_stack.md               | 技术栈     | ✅ 现行标准 | package.json                       | 依赖更新时     |
 | TECH-004 | dimensions_dictionary.md    | 维度字典   | ✅ 现行标准 | src/constants/dimensions.ts        | 维度变更时     |
 | TECH-005 | duckdb_integration.md       | DuckDB集成 | ✅ 现行标准 | src/lib/database/                  | 按需           |
@@ -105,7 +105,7 @@
 ```
 CLAUDE.md (项目根)
     ├─→ 开发文档/README.md (总览)
-    │   ├─→ 00_conventions.md
+    │   ├─→ 00_standards/conventions.md
     │   ├─→ 01_features/ (15个功能文档)
     │   ├─→ 02_decisions/ (3个决策记录)
     │   └─→ 03_technical_design/ (8个技术文档)

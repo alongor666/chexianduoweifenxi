@@ -103,14 +103,14 @@ pnpm deploy:preview
 ### 分析代码库
 
 ```bash
-node analyze-codebase.js
+node scripts/analyze-codebase.js
 # 生成 codebase-analysis.json 报告
 ```
 
 ### 生成功能卡片
 
 ```bash
-node generate-feature-cards.js
+node scripts/generate-feature-cards.js
 # 基于分析报告生成/更新功能文档
 ```
 
@@ -165,5 +165,5 @@ kill -9 <PID>      # 终止进程
 2. 代码检查：`pnpm lint`
 3. 生产构建：`pnpm build`
 4. 本地预览：`pnpm start`
-5. 代码分析：`node analyze-codebase.js`
+5. 代码分析：`node scripts/analyze-codebase.js`
 6. 更新文档：检查并更新 `开发文档/`

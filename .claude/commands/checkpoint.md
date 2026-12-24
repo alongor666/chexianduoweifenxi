@@ -1,82 +1,25 @@
 ---
-description: 创建或验证工作流检查点
+description: 按需查看当前 Git 基准快照与变更对比，不自动改写历史或生成未跟踪日志
 ---
 
 # 检查点命令 (/checkpoint)
 
-创建或验证工作流中的检查点，用于追踪和回溯。
+仅在用户明确需要记录阶段对照或核对阶段 diff 时使用，直接复用标准 Git 引用，不强制写入未跟踪日志文件，也不自动执行 `git stash` 或提交。
 
-## 用法
+## 常用只读对照
+- 记录当前基准 SHA：
+  ```bash
+  git rev-parse --short HEAD
+  ```
+- 对比当前工作区与指定提交/分支的变更摘要：
+  ```bash
+  git diff --stat <base-sha>
+  git status -sb
+  ```
+- 配合治理校验确认阶段状态：
+  ```bash
+  node scripts/check-governance.mjs
+  ```
 
-`/checkpoint [create|verify|list] [name]`
-
-## 创建检查点
-
-创建检查点时:
-
-1. 运行 `/verify quick` 确保当前状态干净
-2. 创建包含检查点名称的 git stash 或 commit
-3. 记录检查点到 `.claude/checkpoints.log`:
-
-```bash
-echo "$(date +%Y-%m-%d-%H:%M) | $CHECKPOINT_NAME | $(git rev-parse --short HEAD)" >> .claude/checkpoints.log
-```
-
-4. 报告检查点已创建
-
-## 验证检查点
-
-验证时对比检查点:
-
-1. 从日志读取检查点
-2. 比较当前状态与检查点:
-   - 自检查点以来添加的文件
-   - 自检查点以来修改的文件
-   - 验证通过率对比
-
-3. 报告:
-```
-检查点对比: $NAME
-===================
-文件变更: X
-新增文件: Y
-修改文件: Z
-治理检查: [通过/失败]
-```
-
-## 列出检查点
-
-显示所有检查点:
-- 名称
-- 时间戳
-- Git SHA
-- 状态 (当前/落后/领先)
-
-## 典型工作流
-
-```
-[开始] --> /checkpoint create "feature-start"
-   |
-[实现] --> /checkpoint create "core-done"
-   |
-[测试] --> /checkpoint verify "core-done"
-   |
-[重构] --> /checkpoint create "refactor-done"
-   |
-[PR] --> /checkpoint verify "feature-start"
-```
-
-## 参数
-
-$ARGUMENTS:
-- `create <name>` - 创建命名检查点
-- `verify <name>` - 验证命名检查点
-- `list` - 显示所有检查点
-- `clear` - 移除旧检查点 (保留最近 5 个)
-
-## 与 BACKLOG 集成
-
-检查点可以对应 BACKLOG 中的任务状态:
-- `feature-start` → IN_PROGRESS
-- `core-done` → 核心功能完成
-- `final` → DONE (待验收)
+## 边界说明
+- 如确需创建阶段提交或轻量标签，应先确认目标分支与提交授权，禁止在未授权时自动创建 `git stash`、修改提交历史或往仓库写入 `.claude/checkpoints.log` 等未跟踪文件。

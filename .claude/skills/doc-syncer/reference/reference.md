@@ -2,8 +2,8 @@
 
 > **作用**: doc-syncer skill 的核心参考资料,包含变更映射表和项目特定注意事项
 
-**版本**: 2.1.0 (与 doc-syncer skill 同步)
-**最后更新**: 2025-12-06
+**版本**: 2.3.0 (与 doc-syncer skill 同步)
+**最后更新**: 2026-12-24
 **状态**: ✅ 活跃使用
 **关联文档**:
 
@@ -34,31 +34,32 @@
 
 ```
 开发文档/
-├── 00_conventions.md           # 文档约定
-├── 01_features/                # 功能文档（F001-F014）
+├── 00_index/                   # 文档、代码与进展导航索引
+├── 00_standards/               # 协作约定（conventions.md）与元数据模板
+├── 01_features/                # 功能文档（F001-F016）
 │   ├── F001_data_import/
 │   ├── F002_kpi_dashboard/
 │   └── ...
-├── 02_decisions/               # 重大决策记录
+├── 02_decisions/               # 重大决策记录（ADR）
 ├── 03_technical_design/        # 技术设计文档
-│   ├── data_architecture.md    # 26字段CSV数据结构
-│   ├── core_calculations.md    # 16个KPI计算公式
+│   ├── data_architecture.md    # 26字段CSV数据结构（受保护，仅可授权追加）
+│   ├── core_calculations.md    # 16个KPI计算公式（受保护，仅可授权追加）
 │   ├── tech_stack.md           # 技术栈
 │   ├── dimensions_dictionary.md # 维度字典
 │   └── architecture_refactoring.md
+├── logs/                       # 开发记录表（开发记录表.md）
 ├── archive/                    # 历史归档文档
-├── README.md                   # 总览文档
-└── 开发记录表.md               # 开发记录
+├── KNOWLEDGE_INDEX.md          # 自动生成的知识库索引
+└── README.md                   # 总览文档
 ```
 
 ### 核心原则
 
-1. **遵循 CLAUDE.md 的五条黄金法则**
-   - 优先修改,而非新建
-   - 小步快跑,持续验证
-   - 文档同步,保持鲜活
-   - 保持代码质量
-   - 中文沟通
+1. **遵循 CLAUDE.md / AGENTS.md 现行治理护栏**
+   - `core_calculations.md` 与 `data_architecture.md` 仅可在明确授权且附证据时追加，禁止改写已有定义
+   - 触达核心目录时先在 `BACKLOG.md` 登记并同步对应 `INDEX.md`，完成后留痕 `PROGRESS.md`
+   - 提交前运行 `node scripts/check-governance.mjs`；改动 `开发文档/**` 时运行 `pnpm docs:index`
+   - 优先修改而非新建，保持中文沟通与代码注释一致
 
 2. **数据架构优先**
    - CSV 数据结构（26字段）是唯一真实来源

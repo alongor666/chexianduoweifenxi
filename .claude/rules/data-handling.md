@@ -22,7 +22,7 @@
 
 ### 比率指标
 
-**必须基于累计数据计算**:
+**必须基于同一累计时点数据计算**:
 
 ```typescript
 // 正确 ✅
@@ -109,7 +109,7 @@ function safeDivide(a: number, b: number): number | null {
 
 1. **必需字段存在**: 签单保费、保单件数等核心字段
 2. **数据类型正确**: 数值字段为数字，日期字段为日期
-3. **数值范围合理**: 无负数保费，比率在 0-200% 内
+3. **数值范围合理**: 无负数保费，比率在合理范围内
 
 ### 警告项
 
@@ -117,8 +117,12 @@ function safeDivide(a: number, b: number): number | null {
 - 比率异常 (>100% 的综合成本率)
 - 周次不连续
 
-## 参考实现
+## 权威口径与代码实现
 
-- `src/domain/rules/kpi-calculator.ts` - 纯函数计算
-- `src/lib/calculations/kpi-engine.ts` - 计算引擎
-- `src/lib/calculations/kpi-formulas.ts` - 公式定义
+- 指标口径唯一事实源：`开发文档/03_technical_design/core_calculations.md`
+- 数据架构与字段定义：`开发文档/03_technical_design/data_architecture.md`
+- Domain 层纯函数实现：`src/domain/rules/kpi-calculator-enhanced.ts`
+- 用例层编排：`src/application/use-cases/calculate-kpi.ts`
+- Zod 数据校验：`src/lib/validations/insurance-schema.ts`
+
+如遇未定义口径、文档与代码实现存在差异，或参考路径缺失时，必须以代码与 `core_calculations.md` 双向核查并向用户说明，不得自行修改公式或臆测口径。

@@ -52,7 +52,7 @@ pnpm start
 ### 6. 代码分析
 
 ```bash
-node analyze-codebase.js
+node scripts/analyze-codebase.js
 ```
 
 - ✅ 运行代码分析工具
@@ -73,7 +73,7 @@ node analyze-codebase.js
 ### 9. 创建开发日志（重大变更）
 
 - ✅ 对于重大功能或修复，创建日志记录
-- ✅ 位置：`开发文档/03_logs/YYYY-MM/YYYY-MM-DD_{描述}.md`
+- ✅ 位置：`开发文档/logs/YYYY-MM-DD_{描述}.md`
 
 ### 10. 更新主文档
 

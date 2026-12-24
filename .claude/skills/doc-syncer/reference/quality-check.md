@@ -16,7 +16,7 @@
 | 检查项        | 检查方法                                           | 通过标准       | 工具        |
 | ------------- | -------------------------------------------------- | -------------- | ----------- |
 | 数据类型一致  | 比对 `types/*.ts` 与 `data_architecture.md`        | 100%字段匹配   | Grep + Read |
-| KPI公式一致   | 比对 `kpi-calculator.ts` 与 `core_calculations.md` | 所有公式有文档 | Grep + Read |
+| KPI公式一致   | 比对 `src/domain/rules/kpi-calculator-enhanced.ts` 与 `core_calculations.md` | 所有公式有文档 | Grep + Read |
 | 依赖版本一致  | 比对 `package.json` 与 `tech_stack.md`             | 版本号完全匹配 | Grep + Read |
 | API端点一致   | 比对 `src/app/api/` 与技术文档                     | 所有端点有文档 | Glob + Grep |
 | 组件Props一致 | 比对组件接口与功能文档                             | Props描述准确  | Grep + Read |
@@ -92,7 +92,7 @@ done
 | 计算引擎 | "DuckDB-WASM"    | "DuckDB"、"数据库"  | 精确匹配     |
 | KPI      | "满期边际贡献率" | "MCR"、"贡献率"     | 术语表对照   |
 
-**术语表位置**: `开发文档/00_conventions.md`
+**术语表位置**: `开发文档/00_standards/conventions.md`
 
 #### 代码示例质量
 

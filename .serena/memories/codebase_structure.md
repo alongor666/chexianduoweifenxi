@@ -42,7 +42,6 @@ src/app/
 ├── layout.tsx         # 根布局
 ├── globals.css        # 全局样式
 └── api/              # API 路由
-    ├── kpi/          # KPI 计算 API
     ├── etl/          # ETL 处理 API
     └── ingest-file/  # 文件导入 API
 ```
@@ -160,8 +159,9 @@ src/
 
 ```
 开发文档/
-├── 00_conventions.md         # 协作约定和原则
-├── README.md                 # 项目总览仪表盘
+├── 00_index/                 # 文档、代码与进展导航索引
+├── 00_standards/             # 协作约定（conventions.md）与元数据规范
+├── README.md                 # 动态仪表盘 - 项目总览入口
 ├── 01_features/              # 功能卡片
 │   ├── F001_data_import/     # 数据导入
 │   ├── F002_kpi_dashboard/   # KPI看板
@@ -204,7 +204,7 @@ src/
 ### 核心业务文件
 
 - `src/lib/validations/insurance-schema.ts`: 数据验证 Schema
-- `src/lib/calculations/kpi-calculator.ts`: KPI 计算逻辑
+- `src/domain/rules/kpi-calculator-enhanced.ts`: KPI 计算逻辑
 - `src/hooks/use-kpi.ts`: KPI 数据 Hook
 - `src/components/features/file-upload.tsx`: 文件上传组件
 
